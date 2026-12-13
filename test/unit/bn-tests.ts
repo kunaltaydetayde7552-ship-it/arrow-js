@@ -62,6 +62,13 @@ describe(`BN`, () => {
 
         const u4 = new BN(new Uint16Array([0xFFFF, 0xFFFF]), false);
         expect(u4.toString()).toBe('4294967295');
+
+        // Values wider than 128 bits must not be truncated by the termination check.
+        const u5 = new BN(new Uint32Array([
+            0x90ABCDEF, 0x12345678, 0x9ABCDEF0, 0x12345678,
+            0x9ABCDEF0, 0x12345678, 0x9ABCDEF0, 0x01234567
+        ]), false);
+        expect(u5.toString()).toBe('514631509518734983674488524639284443210883425228244412330343443117787303407');
     });
 
     test(`toString for decimals`, () => {
